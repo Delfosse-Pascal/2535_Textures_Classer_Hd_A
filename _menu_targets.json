@@ -1,0 +1,23 @@
+{
+  "audited_at": "2026-06-04",
+  "source_catalog": "https://filedn.eu/llN3kr5vmyEBPIWCwFj3O6h/index_links.js",
+  "menu": [
+    {"label": "Accueil",          "url": "https://filedn.eu/llN3kr5vmyEBPIWCwFj3O6h/index.html",                              "http": 200, "source": "racine"},
+    {"label": "Menu Rapide",      "url": "https://filedn.eu/llN3kr5vmyEBPIWCwFj3O6h/index.html",                              "http": 200, "source": "fallback racine (aucun equivalent)"},
+    {"label": "Aleatoire",        "url": "https://filedn.eu/llN3kr5vmyEBPIWCwFj3O6h/sitealeatoire/index.html",                "http": 200, "source": "match index_links.js"},
+    {"label": "Mes Bannieres",    "url": "https://filedn.eu/llN3kr5vmyEBPIWCwFj3O6h/Les_Bannieres_De_Pascal/index.html",      "http": 200, "source": "match index_links.js"},
+    {"label": "Musique Pascal",   "url": "https://filedn.eu/llN3kr5vmyEBPIWCwFj3O6h/La_Musique_Libre/index.html",             "http": 200, "source": "match index_links.js"},
+    {"label": "Menu Sociaux",     "url": "https://filedn.eu/llN3kr5vmyEBPIWCwFj3O6h/menusociaux/index.html",                  "http": 200, "source": "match index_links.js"},
+    {"label": "Mon Arts",         "url": "https://filedn.eu/llN3kr5vmyEBPIWCwFj3O6h/Les_Toiles_De_Pascal/index.html",         "http": 200, "source": "match index_links.js"},
+    {"label": "Video en ligne",   "url": "https://filedn.eu/llN3kr5vmyEBPIWCwFj3O6h/Video_En_Ligne/index.html",               "http": 200, "source": "match index_links.js"},
+    {"label": "Clips Video",      "url": "https://filedn.eu/llN3kr5vmyEBPIWCwFj3O6h/clipenligne/index.html",                  "http": 200, "source": "match index_links.js"},
+    {"label": "Folie De Pascal",  "url": "https://filedn.eu/llN3kr5vmyEBPIWCwFj3O6h/Index_De_Folie_De_Pascal/index.html",     "http": 200, "source": "match index_links.js"},
+    {"label": "Illution Optique", "url": "https://filedn.eu/llN3kr5vmyEBPIWCwFj3O6h/300_illusions_Optiques/index.html",       "http": 200, "source": "match index_links.js"}
+  ],
+  "audit_externe": {
+    "script.js":      {"verdict": "keep",  "raison": "MutationObserver cible .social-menu uniquement, n'ecrase ni header/toolbar ni .main-menu. Ajoute icones aux liens sociaux (bonus)."},
+    "style.css":      {"verdict": "keep",  "raison": "Cible .social-menu (bonus visuel). Pas de collision .main-menu/.toolbar."},
+    "basedusite.css": {"verdict": "keep",  "raison": "Cible .menu (notre nav.main-menu n'utilise pas cette classe). Pas de collision."},
+    "menu.js":        {"verdict": "drop",  "raison": "Spec §7: ecrase header.innerHTML, detruit toolbar. Menu principal reproduit inline."}
+  }
+}
